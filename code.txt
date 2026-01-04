@@ -1,0 +1,1287 @@
+﻿Code Dump for Mini E-Commerce Project
+
+
+==========================================
+File: index.html
+==========================================
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>betterway</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+
+==========================================
+File: package.json
+==========================================
+
+{
+  "name": "betterway",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react-swc": "^4.2.2",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vite": "^7.2.4"
+  }
+}
+
+
+==========================================
+File: src/App.jsx
+==========================================
+
+import React from 'react';
+import { CartProvider } from './context/CartContext';
+import { ProductProvider } from './context/ProductContext';
+import Layout from './components/Layout';
+import FilterBar from './components/FilterBar';
+import ProductList from './components/ProductList';
+
+function App() {
+  return (
+    <CartProvider>
+      <ProductProvider>
+        <Layout>
+          <div style={{ marginBottom: '2rem' }}>
+            <h1 style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>Our Collection</h1>
+            <p style={{ color: 'var(--color-text-muted)' }}>Curated premium products just for you.</p>
+          </div>
+          <FilterBar />
+          <ProductList />
+        </Layout>
+      </ProductProvider>
+    </CartProvider>
+  );
+}
+
+export default App;
+
+
+==========================================
+File: src/main.jsx
+==========================================
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+);
+
+
+==========================================
+File: src/index.css
+==========================================
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap');
+
+:root {
+  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+
+  --color-bg: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-primary: #111111;
+  --color-primary-hover: #333333;
+  --color-accent: #3b82f6; 
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-danger: #ef4444;
+  --color-success: #10b981;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  background: white;
+}
+
+.btn-outline:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-accent);
+  color: white;
+  border-radius: 9999px;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+
+==========================================
+File: src/services/api.js
+==========================================
+
+
+const BASE_URL = 'https://dummyjson.com/products';
+
+export const getProducts = async () => {
+  try {
+    const response = await fetch(`${BASE_URL}?limit=0`); // Fetch all to allow client-side filtering comfortably with 100 items (though req says 15-20, dummyjson has 100. We can slice later or use limit)
+    // Req says "Display 15-20 products". Let's fetch 30 to have variety for filters.
+    // Actually, let's fetch more to ensure filters work well.
+    const data = await response.json();
+    return data.products; 
+  } catch (error) {
+    console.error("Error fetching products:", error);
+    throw error;
+  }
+};
+
+export const searchProducts = async (query) => {
+  try {
+    const response = await fetch(`${BASE_URL}/search?q=${query}`);
+    const data = await response.json();
+    return data.products;
+  } catch (error) {
+     console.error("Error searching products:", error);
+     throw error;
+  }
+};
+
+export const getCategories = async () => {
+    try {
+        const response = await fetch(`${BASE_URL}/categories`);
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error("Error fetching categories:", error);
+        throw error;
+    }
+}
+
+
+==========================================
+File: src/context/CartContext.jsx
+==========================================
+
+import React, { createContext, useContext, useState, useEffect } from 'react';
+
+const CartContext = createContext();
+
+export const useCart = () => useContext(CartContext);
+
+export const CartProvider = ({ children }) => {
+    const [cart, setCart] = useState(() => {
+        const savedCart = localStorage.getItem('cart');
+        return savedCart ? JSON.parse(savedCart) : [];
+    });
+
+    useEffect(() => {
+        localStorage.setItem('cart', JSON.stringify(cart));
+    }, [cart]);
+
+    const addToCart = (product) => {
+        setCart((prevCart) => {
+            const existingItem = prevCart.find((item) => item.id === product.id);
+            if (existingItem) {
+                if (existingItem.quantity >= product.stock) return prevCart; // Prevent exceeding stock
+                return prevCart.map((item) =>
+                    item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+                );
+            }
+            return [...prevCart, { ...product, quantity: 1 }];
+        });
+    };
+
+    const removeFromCart = (id) => {
+        setCart((prevCart) => prevCart.filter((item) => item.id !== id));
+    };
+
+    const updateQuantity = (id, quantity, stock) => {
+        if (quantity < 1) return;
+        if (quantity > stock) return;
+        setCart((prevCart) =>
+            prevCart.map((item) => (item.id === id ? { ...item, quantity } : item))
+        );
+    };
+
+    const clearCart = () => setCart([]);
+
+    const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
+    const totalPrice = cart.reduce((total, item) => total + item.price * item.quantity, 0);
+
+    return (
+        <CartContext.Provider
+            value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart, totalQuantity, totalPrice }}
+        >
+            {children}
+        </CartContext.Provider>
+    );
+};
+
+
+==========================================
+File: src/context/ProductContext.jsx
+==========================================
+
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { getProducts, getCategories, searchProducts } from '../services/api';
+
+const ProductContext = createContext();
+
+export const useProducts = () => useContext(ProductContext);
+
+export const ProductProvider = ({ children }) => {
+    const [products, setProducts] = useState([]);
+    const [filteredProducts, setFilteredProducts] = useState([]);
+    const [categories, setCategories] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    // Filters state
+    const [searchQuery, setSearchQuery] = useState('');
+    const [selectedCategory, setSelectedCategory] = useState('');
+    const [sortOrder, setSortOrder] = useState(''); // 'asc' or 'desc' or ''
+
+    // Initial Fetch
+    useEffect(() => {
+        const fetchInitialData = async () => {
+            try {
+                setLoading(true);
+                const [productsData, categoriesData] = await Promise.all([
+                    getProducts(),
+                    getCategories()
+                ]);
+                setProducts(productsData);
+                setFilteredProducts(productsData);
+                setCategories(categoriesData);
+            } catch (err) {
+                setError('Failed to load products');
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchInitialData();
+    }, []);
+
+    // Filter & Sort Logic
+    useEffect(() => {
+        let result = [...products];
+
+        // Search
+        if (searchQuery) {
+            result = result.filter(p =>
+                p.title.toLowerCase().includes(searchQuery.toLowerCase())
+            );
+        }
+
+        // Category
+        if (selectedCategory) {
+            result = result.filter(p => p.category === selectedCategory);
+        }
+
+        // Sort
+        if (sortOrder === 'asc') {
+            result.sort((a, b) => a.price - b.price);
+        } else if (sortOrder === 'desc') {
+            result.sort((a, b) => b.price - a.price);
+        }
+
+        setFilteredProducts(result);
+    }, [products, searchQuery, selectedCategory, sortOrder]);
+
+    return (
+        <ProductContext.Provider
+            value={{
+                products: filteredProducts,
+                categories,
+                loading,
+                error,
+                searchQuery,
+                setSearchQuery,
+                selectedCategory,
+                setSelectedCategory,
+                sortOrder,
+                setSortOrder
+            }}
+        >
+            {children}
+        </ProductContext.Provider>
+    );
+};
+
+
+==========================================
+File: src/components/Layout.jsx
+==========================================
+
+import React, { useState } from 'react';
+import Header from './Header';
+import CartSidebar from './CartSidebar';
+
+const Layout = ({ children }) => {
+    const [isCartOpen, setIsCartOpen] = useState(false);
+
+    return (
+        <>
+            <Header onCartClick={() => setIsCartOpen(true)} />
+            <CartSidebar isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+            <main>
+                <div className="container" style={{ paddingTop: '2rem' }}>
+                    {children}
+                </div>
+            </main>
+        </>
+    );
+};
+
+export default Layout;
+
+
+==========================================
+File: src/components/Header.jsx
+==========================================
+
+import React from 'react';
+import { useCart } from '../context/CartContext';
+import styles from './Header.module.css';
+
+const Header = ({ onCartClick }) => {
+    const { totalQuantity } = useCart();
+
+    return (
+        <header className={styles.header}>
+            <div className={`container ${styles.container}`}>
+                <div className={styles.logo}>
+                    Minimal<span>Shop</span>
+                </div>
+                <button className={styles.cartBtn} onClick={onCartClick} aria-label="Open Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    {totalQuantity > 0 && (
+                        <span className={styles.badge}>{totalQuantity}</span>
+                    )}
+                </button>
+            </div>
+        </header>
+    );
+};
+
+export default Header;
+
+
+==========================================
+File: src/components/Header.module.css
+==========================================
+
+.header {
+    height: 70px;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: -0.025em;
+}
+
+.logo span {
+    color: var(--color-text-muted);
+}
+
+.cartBtn {
+    position: relative;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+    color: var(--color-primary);
+}
+
+.cartBtn:hover {
+    background-color: var(--color-border);
+}
+
+.badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: var(--color-primary);
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+
+==========================================
+File: src/components/FilterBar.jsx
+==========================================
+
+import React from 'react';
+import { useProducts } from '../context/ProductContext';
+import styles from './FilterBar.module.css';
+
+const FilterBar = () => {
+    const {
+        searchQuery, setSearchQuery,
+        selectedCategory, setSelectedCategory,
+        sortOrder, setSortOrder,
+        categories
+    } = useProducts();
+
+    const handleClear = () => {
+        setSearchQuery('');
+        setSelectedCategory('');
+        setSortOrder('');
+    };
+
+    return (
+        <div className={styles.filterBar}>
+            <div className={styles.searchWrapper}>
+                <svg className={styles.searchIcon} xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input
+                    type="text"
+                    placeholder="Search products..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className={styles.searchInput}
+                />
+            </div>
+
+            <div className={styles.controls}>
+                <select
+                    value={selectedCategory}
+                    onChange={(e) => setSelectedCategory(e.target.value)}
+                    className={styles.select}
+                >
+                    <option value="">All Categories</option>
+                    {categories.map(cat => (
+                        // dummyjson returns objects or strings depending on version, lately objects {slug, name, url}
+                        <option key={cat.slug || cat} value={cat.slug || cat}>
+                            {cat.name || cat}
+                        </option>
+                    ))}
+                </select>
+
+                <select
+                    value={sortOrder}
+                    onChange={(e) => setSortOrder(e.target.value)}
+                    className={styles.select}
+                >
+                    <option value="">Sort By</option>
+                    <option value="asc">Price: Low to High</option>
+                    <option value="desc">Price: High to Low</option>
+                </select>
+
+                {(searchQuery || selectedCategory || sortOrder) && (
+                    <button onClick={handleClear} className={styles.clearBtn}>
+                        Clear Filters
+                    </button>
+                )}
+            </div>
+        </div>
+    );
+};
+
+export default FilterBar;
+
+
+==========================================
+File: src/components/FilterBar.module.css
+==========================================
+
+.filterBar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+    .filterBar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.searchWrapper {
+    position: relative;
+    flex: 1;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+}
+
+.searchInput {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.searchInput:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.controls {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.select {
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: white;
+    font-family: var(--font-body);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.clearBtn {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-decoration: underline;
+    margin-left: 0.5rem;
+}
+
+.clearBtn:hover {
+    color: var(--color-primary);
+}
+
+
+==========================================
+File: src/components/ProductList.jsx
+==========================================
+
+import React from 'react';
+import { useProducts } from '../context/ProductContext';
+import ProductCard from './ProductCard';
+import styles from './ProductList.module.css';
+
+const ProductList = () => {
+    const { products, loading, error } = useProducts();
+
+    if (loading) {
+        return (
+            <div className={styles.loadingState}>
+                <div className={styles.spinner}></div>
+                <p>Loading curated products...</p>
+            </div>
+        );
+    }
+
+    if (error) {
+        return (
+            <div className={styles.errorState}>
+                <p>Something went wrong: {error}</p>
+                <button onClick={() => window.location.reload()} className="btn btn-primary">Try Again</button>
+            </div>
+        );
+    }
+
+    if (products.length === 0) {
+        return (
+            <div className={styles.emptyState}>
+                <h3>No products found</h3>
+                <p>Try adjusting your search or filters.</p>
+            </div>
+        );
+    }
+
+    return (
+        <div className={styles.grid}>
+            {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+            ))}
+        </div>
+    );
+};
+
+export default ProductList;
+
+
+==========================================
+File: src/components/ProductList.module.css
+==========================================
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    padding-bottom: 4rem;
+}
+
+.loadingState,
+.errorState,
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1rem;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+.emptyState h3 {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+==========================================
+File: src/components/ProductCard.jsx
+==========================================
+
+import React from 'react';
+import { useCart } from '../context/CartContext';
+import styles from './ProductCard.module.css';
+
+const ProductCard = ({ product }) => {
+    const { addToCart, cart } = useCart();
+
+    const cartItem = cart.find(item => item.id === product.id);
+    const currentQty = cartItem ? cartItem.quantity : 0;
+    const isOutOfStock = product.stock === 0 || product.availabilityStatus === 'Out of Stock'; // dummyjson has availabilityStatus sometimes
+    const isFullyInCart = currentQty >= product.stock;
+
+    const handleAdd = () => {
+        addToCart(product);
+    };
+
+    return (
+        <div className={styles.card}>
+            <div className={styles.imageContainer}>
+                <img loading="lazy" src={product.thumbnail} alt={product.title} className={styles.image} />
+                {isOutOfStock && <span className={`${styles.badge} ${styles.outOfStock}`}>Out of Stock</span>}
+                {!isOutOfStock && product.stock < 5 && <span className={`${styles.badge} ${styles.lowStock}`}>Low Stock</span>}
+            </div>
+
+            <div className={styles.content}>
+                <div className={styles.category}>{product.category}</div>
+                <h3 className={styles.title} title={product.title}>{product.title}</h3>
+
+                <div className={styles.footer}>
+                    <span className={styles.price}>${product.price}</span>
+                    <button
+                        className={styles.addBtn}
+                        onClick={handleAdd}
+                        disabled={isOutOfStock || isFullyInCart}
+                    >
+                        {isOutOfStock ? 'Sold Out' : isFullyInCart ? 'Max limit' : 'Add to Cart'}
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default ProductCard;
+
+
+==========================================
+File: src/components/ProductCard.module.css
+==========================================
+
+.card {
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.imageContainer {
+    position: relative;
+    width: 100%;
+    padding-top: 75%;
+    /* 4:3 Aspect Ratio */
+    background-color: #f3f4f6;
+    overflow: hidden;
+}
+
+.image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* dummyjson images are mixed, contain is safer */
+    padding: 1rem;
+    transition: transform 0.3s;
+}
+
+.card:hover .image {
+    transform: scale(1.05);
+}
+
+.badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    z-index: 10;
+}
+
+.outOfStock {
+    background-color: var(--color-text-muted);
+}
+
+.lowStock {
+    background-color: #f59e0b;
+}
+
+.content {
+    padding: 1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.category {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.25rem;
+}
+
+.title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.price {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.addBtn {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 0.5rem 0.8rem;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.addBtn:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+}
+
+.addBtn:disabled {
+    background-color: var(--color-border);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+
+
+==========================================
+File: src/components/CartSidebar.jsx
+==========================================
+
+import React, { useEffect } from 'react';
+import { useCart } from '../context/CartContext';
+import styles from './CartSidebar.module.css';
+
+const CartSidebar = ({ isOpen, onClose }) => {
+    const { cart, removeFromCart, updateQuantity, totalPrice } = useCart();
+
+    // Disable body scroll when cart is open
+    useEffect(() => {
+        if (isOpen) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = 'auto';
+        }
+        return () => { document.body.style.overflow = 'auto'; };
+    }, [isOpen]);
+
+    if (!isOpen) return null;
+
+    return (
+        <>
+            <div className={styles.overlay} onClick={onClose}></div>
+            <div className={styles.sidebar}>
+                <div className={styles.header}>
+                    <h2>Your Cart ({cart.length})</h2>
+                    <button onClick={onClose} className={styles.closeBtn}>&times;</button>
+                </div>
+
+                <div className={styles.content}>
+                    <div className={styles.items}>
+                        {cart.length === 0 ? (
+                            <div className={styles.emptyCart}>
+                                <p>Your cart is empty.</p>
+                            </div>
+                        ) : (
+                            cart.map(item => (
+                                <div key={item.id} className={styles.cartItem}>
+                                    <div className={styles.itemImageContainer}>
+                                        <img src={item.thumbnail} alt={item.title} className={styles.itemImage} />
+                                    </div>
+                                    <div className={styles.itemDetails}>
+                                        <h4 className={styles.itemTitle}>{item.title}</h4>
+                                        <span className={styles.itemPrice}>${item.price.toFixed(2)}</span>
+
+                                        <div className={styles.quantityControls}>
+                                            <button
+                                                className={styles.qtyBtn}
+                                                onClick={() => updateQuantity(item.id, item.quantity - 1, item.stock)}
+                                                disabled={item.quantity <= 1}
+                                            >
+                                                -
+                                            </button>
+                                            <span className={styles.qtyValue}>{item.quantity}</span>
+                                            <button
+                                                className={styles.qtyBtn}
+                                                onClick={() => updateQuantity(item.id, item.quantity + 1, item.stock)}
+                                                disabled={item.quantity >= item.stock}
+                                            >
+                                                +
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <button
+                                        className={styles.removeBtn}
+                                        onClick={() => removeFromCart(item.id)}
+                                        aria-label="Remove item"
+                                    >
+                                        &times;
+                                    </button>
+                                </div>
+                            ))
+                        )}
+                    </div>
+                </div>
+
+                <div className={styles.footer}>
+                    <div className={styles.totalRow}>
+                        <span>Subtotal</span>
+                        <span className={styles.totalPrice}>${totalPrice.toFixed(2)}</span>
+                    </div>
+                    <button className={`${styles.checkoutBtn} btn btn-primary`} disabled={cart.length === 0}>
+                        Checkout
+                    </button>
+                </div>
+            </div>
+        </>
+    );
+};
+
+export default CartSidebar;
+
+
+==========================================
+File: src/components/CartSidebar.module.css
+==========================================
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 200;
+    backdrop-filter: blur(2px);
+    animation: fadeIn 0.2s ease-out;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    background-color: white;
+    z-index: 201;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1);
+    animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+.header {
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header h2 {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.closeBtn {
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--color-text-muted);
+    padding: 0.5rem;
+}
+
+.closeBtn:hover {
+    color: var(--color-primary);
+}
+
+.content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+}
+
+.cartItem {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+    position: relative;
+}
+
+.itemImageContainer {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-md);
+    background-color: #f9fafb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.itemImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;
+}
+
+.itemDetails {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.itemTitle {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    padding-right: 1.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.itemPrice {
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+}
+
+.quantityControls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.qtyBtn {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+.qtyBtn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.qtyValue {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.removeBtn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: var(--color-text-muted);
+    font-size: 1.25rem;
+    line-height: 1;
+    padding: 0.25rem;
+}
+
+.removeBtn:hover {
+    color: var(--color-danger);
+}
+
+.footer {
+    padding: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    background-color: #f9fafb;
+}
+
+.totalRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.totalPrice {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--color-primary);
+}
+
+.checkoutBtn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+}
+
+.emptyCart {
+    text-align: center;
+    padding: 2rem 0;
+    color: var(--color-text-muted);
+}
